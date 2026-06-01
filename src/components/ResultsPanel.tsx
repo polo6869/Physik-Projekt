@@ -30,7 +30,6 @@ function exportCSV(simulations: SimulationResult[]) {
     s.stats.finalVelocity.toFixed(2),
   ]);
 
-  // Semicolon separator for German Excel compatibility
   const csv = '﻿' + [csvHeaders, ...rows]
     .map(row => row.join(';'))
     .join('\n');
@@ -57,7 +56,7 @@ export default function ResultsPanel({ simulations }: Props) {
     <div className="p-4 flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <span className="text-sm font-semibold text-gray-600">
-          {simulations.length} Wurf{simulations.length !== 1 ? 'ü' + 'rfe'}  gespeichert
+          {simulations.length} {simulations.length === 1 ? 'Wurf' : 'Würfe'} gespeichert
         </span>
         <button
           onClick={() => exportCSV(simulations)}
