@@ -1,0 +1,61 @@
+import { SimulationResult } from '../types/simulation';
+import ChartsPanel from './ChartsPanel';
+
+interface Props {
+  simulations: SimulationResult[];
+}
+
+const HEADERS = [
+  'Wurf', 'v₀ (m/s)', 'α (°)', 'k (s⁻¹)',
+  'Flugweite (m)', 'Max. Höhe (m)', 'Flugzeit (s)',
+  'Max. Geschw. (m/s)', 'Endgeschw. (m/s)',
+];
+
+export default function ResultsPanel({ simulations }: Props) {
+  if (simulations.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-full text-gray-400 text-sm">
+        Noch keine Simulationsdaten vorhanden.
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-4 flex flex-col gap-4">
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm border-collapse min-w-[680px]">
+          <thead>
+            <tr>
+              {HEADERS.map(h => (
+                <th
+                  key={h}
+                  className="text-left px-3 py-2 bg-gray-200 border-b-2 border-gray-300 font-semibold text-gray-600 whitespace-nowrap"
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {simulations.map(s => (
+              <tr key={s.id} className="hover:bg-gray-100">
+                <td className="px-3 py-1.5 border-b border-gray-100">
+                  <span style={{ color: s.color }} className="font-bold">#{s.id}</span>
+                </td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.params.initialVelocity.toFixed(1)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.params.launchAngle.toFixed(1)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.params.dragCoefficient.toFixed(3)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.stats.range.toFixed(2)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.stats.maxHeight.toFixed(2)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.stats.flightTime.toFixed(2)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.stats.maxVelocity.toFixed(2)}</td>
+                <td className="px-3 py-1.5 border-b border-gray-100">{s.stats.finalVelocity.toFixed(2)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ChartsPanel simulations={simulations} />
+    </div>
+  );
+}
